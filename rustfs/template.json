@@ -1,0 +1,250 @@
+{
+	"name": "RustFS",
+	"emoji": "🪣",
+	"category": "files",
+	"alternatives": [
+		"Amazon S3",
+		"MinIO"
+	],
+	"plan": "starter",
+	"route": {
+		"service": "rustfs",
+		"port": 9001
+	},
+	"variables": [
+		{
+			"name": "RUSTFS_ACCESS_KEY",
+			"ask": "username"
+		},
+		{
+			"name": "RUSTFS_SECRET_KEY",
+			"ask": "adminPassword"
+		}
+	],
+	"texts": {
+		"en": {
+			"description": "S3-compatible object storage with a web console, for your apps’ files and backups",
+			"notes": "Open https://{host} and sign in to the console: Account is your username, Key the admin password. S3 clients take https://{host} as the endpoint, with your username as the access key, the admin password as the secret key, path-style addressing and the region us-east-1. RustFS wants a username of at least 3 characters and a password of at least 8: change them in the project’s .env. Objects are kept in the data volume.",
+			"sizing": "RustFS is light: about 30 MB of memory at rest and under 100 MB while a large file uploads; its volume grows with what you store.",
+			"summary": "Self-host RustFS, open-source S3-compatible object storage written in Rust: buckets, a web console and an HTTPS S3 endpoint for apps and backups.",
+			"about": [
+				"RustFS is open-source object storage written in Rust. It speaks the Amazon S3 API, so the AWS CLI and SDKs, rclone, restic and any app that keeps its files in S3 work with it as they are. People run it in place of Amazon S3 for uploads, backups and static files, and in place of MinIO, which it resembles, under the permissive Apache 2.0 license instead of the AGPL.",
+				"Its web console creates buckets, browses and uploads objects, and manages users, access keys and policies; versioning, object lock, lifecycle rules and bucket quotas are there too. This template runs one RustFS node with one data volume, and its console and S3 API share the project’s HTTPS address. A single node keeps one copy of each object, so the volume’s backups are what protect your data; spreading objects over several drives and nodes with erasure coding takes a RustFS cluster."
+			],
+			"faq": [
+				{
+					"q": "Is RustFS free and open source?",
+					"a": "Yes. RustFS is licensed under Apache 2.0, which allows commercial use, and its server and web console are both open source."
+				},
+				{
+					"q": "RustFS vs MinIO: what is the difference?",
+					"a": "Both are self-hosted object stores that speak the S3 API. RustFS is written in Rust and licensed under Apache 2.0; MinIO is written in Go under the AGPL v3, whose terms reach software that offers it over a network. RustFS’s console also manages users and policies, which MinIO’s community console no longer does."
+				},
+				{
+					"q": "How do I use the AWS CLI with RustFS?",
+					"a": "Give it the access key and the secret key as AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY, then name the endpoint: aws --endpoint-url https://rustfs.example.com s3 ls. In an SDK, set the same endpoint and turn on path-style addressing, such as forcePathStyle: true in JavaScript."
+				},
+				{
+					"q": "Can I back up to RustFS with restic or rclone?",
+					"a": "Yes. Any tool that writes to S3 can: restic takes s3:https://rustfs.example.com/backups as its repository, and rclone a remote of type s3 with the endpoint. Create the bucket first, and give each tool an access key of its own from the console."
+				}
+			]
+		},
+		"de": {
+			"description": "S3-kompatibler Objektspeicher mit Weboberfläche, für die Dateien und Backups deiner Apps",
+			"notes": "Öffne https://{host} und melde dich in der Konsole an: Account ist dein Benutzername, Key das Admin-Passwort. S3-Clients nehmen https://{host} als Endpoint, mit deinem Benutzernamen als Access Key, dem Admin-Passwort als Secret Key, Path-Style-Adressierung und der Region us-east-1. RustFS verlangt einen Benutzernamen mit mindestens 3 Zeichen und ein Passwort mit mindestens 8: Ändere sie in der .env des Projekts. Die Objekte liegen im Volume data.",
+			"sizing": "RustFS ist leicht: im Leerlauf etwa 30 MB RAM und unter 100 MB, während eine große Datei hochgeladen wird; sein Volume wächst mit dem, was du speicherst.",
+			"summary": "RustFS selbst hosten: S3-kompatibler Open-Source-Objektspeicher in Rust, mit Buckets, Weboberfläche und HTTPS-S3-Endpoint für Apps und Backups.",
+			"about": [
+				"RustFS ist ein Open-Source-Objektspeicher, geschrieben in Rust. Er spricht die API von Amazon S3, deshalb funktionieren die AWS CLI und die AWS-SDKs, rclone, restic und jede App, die ihre Dateien in S3 ablegt, unverändert damit. Viele nutzen ihn statt Amazon S3 für Uploads, Backups und statische Dateien, und statt MinIO, dem er ähnelt, unter der freizügigen Lizenz Apache 2.0 statt der AGPL.",
+				"Seine Weboberfläche legt Buckets an, durchsucht Objekte und lädt sie hoch und verwaltet Nutzer, Access Keys und Policies; Versionierung, Object Lock, Lifecycle-Regeln und Bucket-Quotas gibt es auch. Diese Vorlage startet einen RustFS-Knoten mit einem Daten-Volume, und Konsole und S3-API teilen sich die HTTPS-Adresse des Projekts. Ein einzelner Knoten hält von jedem Objekt eine Kopie, deshalb schützen die Backups des Volumes deine Daten; Objekte per Erasure Coding über mehrere Laufwerke und Knoten zu verteilen, braucht einen RustFS-Cluster."
+			],
+			"faq": [
+				{
+					"q": "Ist RustFS kostenlos und Open Source?",
+					"a": "Ja. RustFS steht unter der Lizenz Apache 2.0, die kommerzielle Nutzung erlaubt, und sowohl der Server als auch die Weboberfläche sind Open Source."
+				},
+				{
+					"q": "RustFS oder MinIO: Was ist der Unterschied?",
+					"a": "Beide sind selbst gehostete Objektspeicher, die die S3-API sprechen. RustFS ist in Rust geschrieben und steht unter Apache 2.0; MinIO ist in Go geschrieben und steht unter der AGPL v3, deren Bedingungen auch Software erfassen, die es über ein Netzwerk anbietet. Die Konsole von RustFS verwaltet außerdem Nutzer und Policies, was die Community-Konsole von MinIO nicht mehr tut."
+				},
+				{
+					"q": "Wie nutze ich die AWS CLI mit RustFS?",
+					"a": "Gib ihr Access Key und Secret Key als AWS_ACCESS_KEY_ID und AWS_SECRET_ACCESS_KEY und nenne den Endpoint: aws --endpoint-url https://rustfs.example.com s3 ls. In einem SDK setzt du denselben Endpoint und schaltest Path-Style-Adressierung ein, etwa forcePathStyle: true in JavaScript."
+				},
+				{
+					"q": "Kann ich mit restic oder rclone Backups in RustFS machen?",
+					"a": "Ja. Jedes Tool, das in S3 schreibt, kann das: restic nimmt s3:https://rustfs.example.com/backups als Repository, rclone ein Remote vom Typ s3 mit dem Endpoint. Leg zuerst den Bucket an und gib jedem Tool in der Konsole einen eigenen Access Key."
+				}
+			]
+		},
+		"es": {
+			"description": "Almacenamiento de objetos compatible con S3, con consola web, para los archivos y backups de tus apps",
+			"notes": "Abre https://{host} e inicia sesión en la consola: Account es tu nombre de usuario y Key, la contraseña de administrador. Los clientes S3 usan https://{host} como endpoint, con tu nombre de usuario como access key, la contraseña de administrador como secret key, direccionamiento path-style y la región us-east-1. RustFS pide un nombre de usuario de al menos 3 caracteres y una contraseña de al menos 8: cámbialos en el .env del proyecto. Los objetos se conservan en el volumen data.",
+			"sizing": "RustFS es ligero: unos 30 MB de memoria en reposo y menos de 100 MB mientras se sube un archivo grande; su volumen crece con lo que guardas.",
+			"summary": "Autoaloja RustFS, almacenamiento de objetos de código abierto en Rust compatible con S3: buckets, consola web y endpoint S3 con HTTPS para apps y backups.",
+			"about": [
+				"RustFS es un almacenamiento de objetos de código abierto escrito en Rust. Habla la API de Amazon S3, así que la AWS CLI y los SDK de AWS, rclone, restic y cualquier app que guarde sus archivos en S3 funcionan con él tal cual. Mucha gente lo usa en lugar de Amazon S3 para archivos subidos, backups y archivos estáticos, y en lugar de MinIO, al que se parece, con la licencia permisiva Apache 2.0 en vez de la AGPL.",
+				"Su consola web crea buckets, explora y sube objetos, y gestiona usuarios, access keys y políticas; también tiene versionado, object lock, reglas de ciclo de vida y cuotas por bucket. Esta plantilla ejecuta un nodo de RustFS con un volumen de datos, y su consola y su API S3 comparten la dirección HTTPS del proyecto. Un solo nodo guarda una copia de cada objeto, así que los backups del volumen son lo que protege tus datos; repartir los objetos entre varios discos y nodos con erasure coding requiere un clúster de RustFS."
+			],
+			"faq": [
+				{
+					"q": "¿RustFS es gratis y de código abierto?",
+					"a": "Sí. RustFS tiene licencia Apache 2.0, que permite el uso comercial, y tanto su servidor como su consola web son de código abierto."
+				},
+				{
+					"q": "RustFS frente a MinIO: ¿en qué se diferencian?",
+					"a": "Los dos son almacenamientos de objetos autoalojados que hablan la API S3. RustFS está escrito en Rust y tiene licencia Apache 2.0; MinIO está escrito en Go con la AGPL v3, cuyos términos alcanzan al software que lo ofrece por la red. Además, la consola de RustFS gestiona usuarios y políticas, algo que la consola comunitaria de MinIO ya no hace."
+				},
+				{
+					"q": "¿Cómo uso la AWS CLI con RustFS?",
+					"a": "Dale la access key y la secret key como AWS_ACCESS_KEY_ID y AWS_SECRET_ACCESS_KEY, e indica el endpoint: aws --endpoint-url https://rustfs.example.com s3 ls. En un SDK, pon el mismo endpoint y activa el direccionamiento path-style, por ejemplo forcePathStyle: true en JavaScript."
+				},
+				{
+					"q": "¿Puedo hacer backups en RustFS con restic o rclone?",
+					"a": "Sí. Cualquier herramienta que escriba en S3 puede: restic acepta s3:https://rustfs.example.com/backups como repositorio, y rclone un remoto de tipo s3 con el endpoint. Crea primero el bucket y da a cada herramienta una access key propia desde la consola."
+				}
+			]
+		},
+		"fr": {
+			"description": "Stockage objet compatible S3 avec une console web, pour les fichiers et les sauvegardes de vos apps",
+			"notes": "Ouvrez https://{host} et connectez-vous à la console : Account est votre nom d’utilisateur, Key le mot de passe administrateur. Les clients S3 prennent https://{host} comme endpoint, avec votre nom d’utilisateur comme access key, le mot de passe administrateur comme secret key, l’adressage path-style et la région us-east-1. RustFS demande un nom d’utilisateur d’au moins 3 caractères et un mot de passe d’au moins 8 : modifiez-les dans le .env du projet. Les objets sont conservés dans le volume data.",
+			"sizing": "RustFS est léger : environ 30 MB de mémoire au repos et moins de 100 MB pendant l’envoi d’un gros fichier ; son volume grandit avec ce que vous stockez.",
+			"summary": "Auto-hébergez RustFS, un stockage objet open source en Rust compatible S3 : buckets, console web et endpoint S3 en HTTPS pour vos apps et sauvegardes.",
+			"about": [
+				"RustFS est un stockage objet open source écrit en Rust. Il parle l’API d’Amazon S3, si bien que l’AWS CLI et les SDK AWS, rclone, restic et toute app qui range ses fichiers dans S3 fonctionnent avec lui tels quels. Beaucoup l’utilisent à la place d’Amazon S3 pour les fichiers envoyés, les sauvegardes et les fichiers statiques, et à la place de MinIO, auquel il ressemble, sous la licence permissive Apache 2.0 plutôt que l’AGPL.",
+				"Sa console web crée des buckets, parcourt et envoie des objets, et gère les utilisateurs, les access keys et les politiques ; le versioning, l’object lock, les règles de cycle de vie et les quotas par bucket sont là aussi. Ce template lance un nœud RustFS avec un volume de données, et sa console et son API S3 partagent l’adresse HTTPS du projet. Un nœud seul garde une copie de chaque objet : ce sont les sauvegardes du volume qui protègent vos données ; répartir les objets sur plusieurs disques et nœuds avec l’erasure coding demande un cluster RustFS."
+			],
+			"faq": [
+				{
+					"q": "RustFS est-il gratuit et open source ?",
+					"a": "Oui. RustFS est sous licence Apache 2.0, qui permet l’usage commercial, et son serveur comme sa console web sont open source."
+				},
+				{
+					"q": "RustFS ou MinIO : quelle différence ?",
+					"a": "Ce sont deux stockages objet auto-hébergés qui parlent l’API S3. RustFS est écrit en Rust et sous licence Apache 2.0 ; MinIO est écrit en Go sous AGPL v3, dont les conditions s’étendent au logiciel qui le propose sur un réseau. La console de RustFS gère aussi les utilisateurs et les politiques, ce que la console communautaire de MinIO ne fait plus."
+				},
+				{
+					"q": "Comment utiliser l’AWS CLI avec RustFS ?",
+					"a": "Donnez-lui l’access key et la secret key dans AWS_ACCESS_KEY_ID et AWS_SECRET_ACCESS_KEY, puis indiquez l’endpoint : aws --endpoint-url https://rustfs.example.com s3 ls. Dans un SDK, indiquez le même endpoint et activez l’adressage path-style, par exemple forcePathStyle: true en JavaScript."
+				},
+				{
+					"q": "Peut-on sauvegarder dans RustFS avec restic ou rclone ?",
+					"a": "Oui. Tout outil qui écrit dans S3 le peut : restic prend s3:https://rustfs.example.com/backups comme dépôt, et rclone un remote de type s3 avec l’endpoint. Créez d’abord le bucket, et donnez à chaque outil sa propre access key depuis la console."
+				}
+			]
+		},
+		"pl": {
+			"description": "Magazyn obiektów zgodny z S3, z konsolą webową, na pliki i kopie zapasowe twoich aplikacji",
+			"notes": "Otwórz https://{host} i zaloguj się do konsoli: w polu Account podaj nazwę użytkownika, a w polu Key hasło administratora. Klienci S3 używają https://{host} jako endpointu, z nazwą użytkownika jako access key, hasłem administratora jako secret key, adresowaniem path-style i regionem us-east-1. RustFS wymaga nazwy użytkownika z co najmniej 3 znaków i hasła z co najmniej 8: zmienisz je w pliku .env projektu. Obiekty zostają w wolumenie data.",
+			"sizing": "RustFS ma małe wymagania: około 30 MB pamięci w spoczynku i poniżej 100 MB podczas wysyłania dużego pliku; jego wolumen rośnie razem z tym, co przechowujesz.",
+			"summary": "Hostuj RustFS u siebie: magazyn obiektów open source w Rust zgodny z S3, z bucketami, konsolą webową i endpointem S3 po HTTPS dla aplikacji i kopii.",
+			"about": [
+				"RustFS to magazyn obiektów open source napisany w Rust. Obsługuje API Amazon S3, więc AWS CLI i SDK od AWS, rclone, restic oraz każda aplikacja, która trzyma pliki w S3, działają z nim bez zmian. Wiele osób używa go zamiast Amazon S3 do wgrywanych plików, kopii zapasowych i plików statycznych, a także zamiast MinIO, do którego jest podobny, ale na liberalnej licencji Apache 2.0 zamiast AGPL.",
+				"Jego konsola webowa tworzy buckety, przegląda i wysyła obiekty oraz zarządza użytkownikami, access keys i politykami; ma też wersjonowanie, object lock, reguły cyklu życia i limity na bucket. Ten szablon uruchamia jeden węzeł RustFS z jednym wolumenem danych, a jego konsola i API S3 dzielą adres HTTPS projektu. Pojedynczy węzeł trzyma jedną kopię każdego obiektu, więc twoje dane chronią kopie zapasowe wolumenu; rozłożenie obiektów na kilka dysków i węzłów z erasure coding wymaga klastra RustFS."
+			],
+			"faq": [
+				{
+					"q": "Czy RustFS jest darmowy i open source?",
+					"a": "Tak. RustFS ma licencję Apache 2.0, która pozwala na użytek komercyjny, a jego serwer i konsola webowa są open source."
+				},
+				{
+					"q": "RustFS czy MinIO: jaka jest różnica?",
+					"a": "Oba to magazyny obiektów hostowane u siebie, obsługujące API S3. RustFS jest napisany w Rust i ma licencję Apache 2.0; MinIO jest napisany w Go na licencji AGPL v3, której warunki obejmują też oprogramowanie udostępniające go przez sieć. Konsola RustFS zarządza też użytkownikami i politykami, czego konsola community MinIO już nie robi."
+				},
+				{
+					"q": "Jak używać AWS CLI z RustFS?",
+					"a": "Podaj access key i secret key w AWS_ACCESS_KEY_ID i AWS_SECRET_ACCESS_KEY, a potem wskaż endpoint: aws --endpoint-url https://rustfs.example.com s3 ls. W SDK ustaw ten sam endpoint i włącz adresowanie path-style, na przykład forcePathStyle: true w JavaScript."
+				},
+				{
+					"q": "Czy mogę robić kopie zapasowe do RustFS przez restic lub rclone?",
+					"a": "Tak. Potrafi to każde narzędzie, które zapisuje do S3: restic przyjmuje s3:https://rustfs.example.com/backups jako repozytorium, a rclone remote typu s3 z tym endpointem. Najpierw utwórz bucket i daj każdemu narzędziu osobny access key z konsoli."
+				}
+			]
+		},
+		"pt": {
+			"description": "Armazenamento de objetos compatível com S3, com console web, para os arquivos e backups dos seus apps",
+			"notes": "Abra https://{host} e entre no console: Account é o seu nome de usuário, e Key, a senha de administrador. Clientes S3 usam https://{host} como endpoint, com o seu nome de usuário como access key, a senha de administrador como secret key, endereçamento path-style e a região us-east-1. O RustFS exige um nome de usuário com pelo menos 3 caracteres e uma senha com pelo menos 8: altere-os no .env do projeto. Os objetos ficam guardados no volume data.",
+			"sizing": "O RustFS é leve: cerca de 30 MB de memória em repouso e menos de 100 MB enquanto um arquivo grande é enviado; o volume cresce com o que você guarda.",
+			"summary": "Auto-hospede o RustFS, armazenamento de objetos de código aberto em Rust compatível com S3: buckets, console web e endpoint S3 HTTPS para apps e backups.",
+			"about": [
+				"O RustFS é um armazenamento de objetos de código aberto escrito em Rust. Ele fala a API do Amazon S3, então a AWS CLI e os SDKs da AWS, rclone, restic e qualquer app que guarde seus arquivos no S3 funcionam com ele sem mudanças. Muita gente o usa no lugar do Amazon S3 para uploads, backups e arquivos estáticos, e no lugar do MinIO, com o qual se parece, sob a licença permissiva Apache 2.0 em vez da AGPL.",
+				"O console web cria buckets, navega e envia objetos e gerencia usuários, access keys e políticas; versionamento, object lock, regras de ciclo de vida e cotas por bucket também estão lá. Este template roda um nó do RustFS com um volume de dados, e o console e a API S3 dividem o endereço HTTPS do projeto. Um único nó guarda uma cópia de cada objeto, então são os backups do volume que protegem seus dados; espalhar os objetos por vários discos e nós com erasure coding exige um cluster do RustFS."
+			],
+			"faq": [
+				{
+					"q": "O RustFS é gratuito e de código aberto?",
+					"a": "Sim. O RustFS tem licença Apache 2.0, que permite uso comercial, e tanto o servidor quanto o console web são de código aberto."
+				},
+				{
+					"q": "RustFS ou MinIO: qual é a diferença?",
+					"a": "Os dois são armazenamentos de objetos auto-hospedados que falam a API S3. O RustFS é escrito em Rust e tem licença Apache 2.0; o MinIO é escrito em Go sob a AGPL v3, cujos termos alcançam o software que o oferece pela rede. O console do RustFS também gerencia usuários e políticas, o que o console comunitário do MinIO não faz mais."
+				},
+				{
+					"q": "Como uso a AWS CLI com o RustFS?",
+					"a": "Passe a access key e a secret key em AWS_ACCESS_KEY_ID e AWS_SECRET_ACCESS_KEY e informe o endpoint: aws --endpoint-url https://rustfs.example.com s3 ls. Em um SDK, defina o mesmo endpoint e ative o endereçamento path-style, como forcePathStyle: true em JavaScript."
+				},
+				{
+					"q": "Posso fazer backup no RustFS com restic ou rclone?",
+					"a": "Sim. Qualquer ferramenta que grave no S3 pode: o restic aceita s3:https://rustfs.example.com/backups como repositório, e o rclone um remote do tipo s3 com o endpoint. Crie o bucket antes e dê a cada ferramenta uma access key própria pelo console."
+				}
+			]
+		},
+		"ru": {
+			"description": "S3-совместимое объектное хранилище с веб-консолью для файлов и бэкапов ваших приложений",
+			"notes": "Откройте https://{host} и войдите в консоль: в поле Account — имя пользователя, в поле Key — пароль администратора. S3-клиенты используют https://{host} как endpoint: имя пользователя служит access key, пароль администратора — secret key, адресация path-style, регион us-east-1. RustFS требует имя пользователя не короче 3 символов и пароль не короче 8: измените их в .env проекта. Объекты хранятся в томе data.",
+			"sizing": "RustFS: небольшие требования — около 30 MB памяти в покое и меньше 100 MB во время загрузки крупного файла; том растет вместе с тем, что вы храните.",
+			"summary": "Self-hosted RustFS: open source объектное хранилище на Rust, совместимое с S3. Бакеты, веб-консоль и S3-endpoint по HTTPS для приложений и бэкапов.",
+			"about": [
+				"RustFS — это open source объектное хранилище, написанное на Rust. Оно поддерживает API Amazon S3, поэтому AWS CLI и SDK от AWS, rclone, restic и любое приложение, которое хранит файлы в S3, работают с ним без изменений. Его используют вместо Amazon S3 для загрузок, бэкапов и статических файлов, а также вместо MinIO, на который оно похоже, но с либеральной лицензией Apache 2.0 вместо AGPL.",
+				"Его веб-консоль создает бакеты, показывает и загружает объекты, управляет пользователями, access keys и политиками; есть также версионирование, object lock, правила жизненного цикла и квоты на бакет. Этот шаблон запускает один узел RustFS с одним томом данных, а консоль и S3 API делят HTTPS-адрес проекта. Один узел хранит одну копию каждого объекта, поэтому данные защищают бэкапы тома; чтобы распределить объекты по нескольким дискам и узлам с erasure coding, нужен кластер RustFS."
+			],
+			"faq": [
+				{
+					"q": "RustFS бесплатный и с открытым исходным кодом?",
+					"a": "Да. RustFS выпускается под лицензией Apache 2.0, которая разрешает коммерческое использование, а его сервер и веб-консоль имеют открытый код."
+				},
+				{
+					"q": "RustFS или MinIO: в чем разница?",
+					"a": "Оба — self-hosted объектные хранилища с API S3. RustFS написан на Rust и выпускается под Apache 2.0; MinIO написан на Go под AGPL v3, условия которой распространяются и на ПО, предоставляющее его по сети. Кроме того, консоль RustFS управляет пользователями и политиками, чего community-консоль MinIO больше не делает."
+				},
+				{
+					"q": "Как использовать AWS CLI с RustFS?",
+					"a": "Передайте access key и secret key в AWS_ACCESS_KEY_ID и AWS_SECRET_ACCESS_KEY и укажите endpoint: aws --endpoint-url https://rustfs.example.com s3 ls. В SDK задайте тот же endpoint и включите адресацию path-style, например forcePathStyle: true в JavaScript."
+				},
+				{
+					"q": "Можно ли делать бэкапы в RustFS через restic или rclone?",
+					"a": "Да. Это умеет любой инструмент, который пишет в S3: restic принимает s3:https://rustfs.example.com/backups как репозиторий, а rclone — remote типа s3 с этим endpoint. Сначала создайте бакет и выдайте каждому инструменту отдельный access key в консоли."
+				}
+			]
+		},
+		"uk": {
+			"description": "S3-сумісне об’єктне сховище з вебконсоллю для файлів і бекапів ваших застосунків",
+			"notes": "Відкрийте https://{host} і увійдіть у консоль: у полі Account — ім’я користувача, у полі Key — пароль адміністратора. S3-клієнти використовують https://{host} як endpoint: ім’я користувача слугує access key, пароль адміністратора — secret key, адресація path-style, регіон us-east-1. RustFS вимагає ім’я користувача щонайменше з 3 символів і пароль щонайменше з 8: змініть їх у .env проєкту. Об’єкти зберігаються в томі data.",
+			"sizing": "RustFS має скромні вимоги: близько 30 MB пам’яті в спокої й менше 100 MB під час завантаження великого файлу; том росте разом із тим, що ви зберігаєте.",
+			"summary": "Self-hosted RustFS: об’єктне сховище з відкритим кодом на Rust, сумісне з S3. Бакети, вебконсоль і S3-endpoint через HTTPS для застосунків і бекапів.",
+			"about": [
+				"RustFS — це об’єктне сховище з відкритим кодом, написане на Rust. Воно підтримує API Amazon S3, тож AWS CLI і SDK від AWS, rclone, restic та будь-який застосунок, що зберігає файли в S3, працюють із ним без змін. Його використовують замість Amazon S3 для завантажень, бекапів і статичних файлів, а також замість MinIO, на який воно схоже, але з ліберальною ліцензією Apache 2.0 замість AGPL.",
+				"Його вебконсоль створює бакети, показує й завантажує об’єкти, керує користувачами, access keys і політиками; є також версіонування, object lock, правила життєвого циклу й квоти на бакет. Цей шаблон запускає один вузол RustFS з одним томом даних, а консоль і S3 API ділять HTTPS-адресу проєкту. Один вузол зберігає одну копію кожного об’єкта, тож дані захищають бекапи тому; щоб розподілити об’єкти між кількома дисками й вузлами з erasure coding, потрібен кластер RustFS."
+			],
+			"faq": [
+				{
+					"q": "Чи RustFS безкоштовний і з відкритим кодом?",
+					"a": "Так. RustFS має ліцензію Apache 2.0, яка дозволяє комерційне використання, а його сервер і вебконсоль мають відкритий код."
+				},
+				{
+					"q": "RustFS чи MinIO: у чому різниця?",
+					"a": "Обидва — self-hosted об’єктні сховища з API S3. RustFS написаний на Rust і має ліцензію Apache 2.0; MinIO написаний на Go під AGPL v3, умови якої поширюються й на ПЗ, що надає його через мережу. Крім того, консоль RustFS керує користувачами й політиками, чого community-консоль MinIO більше не робить."
+				},
+				{
+					"q": "Як використовувати AWS CLI з RustFS?",
+					"a": "Передайте access key і secret key в AWS_ACCESS_KEY_ID та AWS_SECRET_ACCESS_KEY і вкажіть endpoint: aws --endpoint-url https://rustfs.example.com s3 ls. У SDK задайте той самий endpoint і ввімкніть адресацію path-style, наприклад forcePathStyle: true у JavaScript."
+				},
+				{
+					"q": "Чи можна робити бекапи в RustFS через restic або rclone?",
+					"a": "Так. Це вміє будь-який інструмент, що пише в S3: restic приймає s3:https://rustfs.example.com/backups як репозиторій, а rclone — remote типу s3 з цим endpoint. Спершу створіть бакет і видайте кожному інструменту окремий access key у консолі."
+				}
+			]
+		}
+	}
+}
