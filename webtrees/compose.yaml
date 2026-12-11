@@ -1,0 +1,88 @@
+services:
+  webtrees:
+    image: nathanvaughn/webtrees:2.2
+    restart: unless-stopped
+    environment:
+      BASE_URL: ${URL}
+      PRETTY_URLS: "1"
+      LANG: en-US
+      DB_TYPE: mysql
+      DB_HOST: mariadb
+      DB_PORT: "3306"
+      DB_USER: webtrees
+      DB_PASS: ${MARIADB_PASSWORD}
+      DB_NAME: webtrees
+      DB_PREFIX: wt_
+      WT_USER: ${ADMIN_USERNAME}
+      WT_NAME: ${ADMIN_USERNAME}
+      WT_EMAIL: ${ADMIN_EMAIL}
+      WT_PASS: ${ADMIN_PASSWORD}
+    # The image's entrypoint fills in webtrees' setup wizard at the first start, which makes the
+    # administrator from WT_*, with Apache started for it. A new webtrees offers that wizard to
+    # whoever opens it first, so the entrypoint finds this apache2-foreground before the image's,
+    # and while webtrees has no config.ini.php, Apache listens on the container's loopback only,
+    # where the wizard's request comes from and no visitor does. Once the setup has written the
+    # file, Apache listens for the project's proxy, which webtrees trusts for the visitor's IP. A
+    # setup that did not finish leaves the container to start again and try once more. The
+    # entrypoint sends the wizard's request as soon as MariaDB answers its mysqladmin ping, which
+    # can be before Apache listens, as after a restart: the ping found first here waits for both.
+    #
+    # webtrees shows its server's environment to administrators, under Control panel → Server
+    # information: Apache starts without the passwords, which webtrees reads from config.ini.php.
+    entrypoint:
+      - sh
+      - -c
+      - |
+        cat > /usr/local/sbin/apache2-foreground <<'SH'
+        #!/bin/sh
+        config=/var/www/webtrees/data/config.ini.php
+        if [ -f $$config ]; then
+          sed -i 's/^\(\s*\)Listen 127\.0\.0\.1:/\1Listen /' /etc/apache2/ports.conf
+          grep -q '^trusted_proxies=' $$config || echo 'trusted_proxies="10.192.0.0/10"' >> $$config
+          grep -q '^trusted_headers=' $$config || echo 'trusted_headers="X-Forwarded-For"' >> $$config
+        elif [ $$$$ = 1 ]; then
+          echo "webtrees' setup wizard did not finish (its answer is the POST above): it runs again at the next start" >&2
+          exit 1
+        else
+          sed -i 's/^\(\s*\)Listen \([0-9]*\)$$/\1Listen 127.0.0.1:\2/' /etc/apache2/ports.conf
+        fi
+        unset DB_PASS WT_USER WT_NAME WT_EMAIL WT_PASS
+        exec /usr/local/bin/apache2-foreground "$$@"
+        SH
+        cat > /usr/local/sbin/mysqladmin <<'SH'
+        #!/bin/sh
+        /usr/bin/mysqladmin "$$@" || exit
+        until curl -s -o /dev/null http://127.0.0.1/; do sleep 1; done
+        SH
+        chmod 755 /usr/local/sbin/apache2-foreground /usr/local/sbin/mysqladmin
+        exec python3 /docker-entrypoint.py
+    volumes:
+      - data:/var/www/webtrees/data
+      - modules:/var/www/webtrees/modules_v4
+    depends_on:
+      mariadb:
+        condition: service_healthy
+
+  mariadb:
+    image: mariadb:11.8
+    restart: unless-stopped
+    stop_grace_period: 15s
+    environment:
+      MARIADB_AUTO_UPGRADE: "1"
+      MARIADB_DATABASE: webtrees
+      MARIADB_USER: webtrees
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+
+volumes:
+  data:
+  modules:
+  db:

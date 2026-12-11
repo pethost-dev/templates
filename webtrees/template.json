@@ -1,0 +1,338 @@
+{
+	"name": "webtrees",
+	"emoji": "🌳",
+	"category": "community",
+	"alternatives": [
+		"Ancestry",
+		"MyHeritage"
+	],
+	"plan": "starter",
+	"route": {
+		"service": "webtrees",
+		"port": 80
+	},
+	"variables": [
+		{
+			"name": "URL",
+			"from": "url"
+		},
+		{
+			"name": "MARIADB_PASSWORD",
+			"secret": 24
+		},
+		{
+			"name": "MARIADB_ROOT_PASSWORD",
+			"secret": 24
+		},
+		{
+			"name": "ADMIN_USERNAME",
+			"ask": "username"
+		},
+		{
+			"name": "ADMIN_EMAIL",
+			"ask": "email"
+		},
+		{
+			"name": "ADMIN_PASSWORD",
+			"ask": "adminPassword"
+		}
+	],
+	"texts": {
+		"en": {
+			"description": "A family tree website for genealogy, which relatives browse and edit together",
+			"notes": "Sign in at {host} with the username and the admin password you gave, at least 6 characters: that account is webtrees’ administrator, made before the page answered anyone, and webtrees then asks for your first family tree. To bring a tree from another genealogy program, import its GEDCOM file in Control panel → Manage family trees → Import. To send email, such as password resets, open Control panel → Sending email, choose Use SMTP to send messages, and give your provider’s server, port 2587 or 2525, and STARTTLS as the Secure connection.",
+			"sizing": "webtrees takes about 150 MB of memory with MariaDB at rest and under 400 MB while it imports a tree; a tree of tens of thousands of people takes tens of megabytes, and photos and scans take what they weigh.",
+			"summary": "webtrees is the open-source genealogy app: a family tree website with GEDCOM import and privacy for living people. Self-host it in one click.",
+			"about": [
+				"webtrees is the best-known open-source web application for genealogy: a family tree website that a family, or a one-name or local history study, browses and edits together. It began in 2010 as the successor of PhpGedView, reads and writes GEDCOM, the file every genealogy program imports and exports, and draws pedigree, descendants, fan and hourglass charts, timelines, maps of places and printable reports. Each individual, family, source, note and media object has a page with its history of changes, and one site holds any number of trees.",
+				"Privacy is built in: living people are hidden from visitors, members see what their role allows, and edits can wait for a moderator. webtrees is translated into dozens of languages, and modules add charts, themes and reports.",
+				"This template runs webtrees 2.2, under the GPL v3, from Nathan Vaughn’s image of each webtrees release, with MariaDB, which webtrees recommends. The administrator is made from the fields by webtrees’ own setup wizard before the page answers anyone, so the wizard is never open to a visitor. Pretty URLs are on, media and modules are kept in volumes, and webtrees sees each visitor’s own IP address."
+			],
+			"faq": [
+				{
+					"q": "Is webtrees free?",
+					"a": "Yes. webtrees is free and open source under the GNU GPL v3, with no paid edition, and anyone may run it, change it and share it."
+				},
+				{
+					"q": "How do I move my tree from Ancestry, MyHeritage or Gramps to webtrees?",
+					"a": "Export the tree from the other program or site as a GEDCOM file, then import it in webtrees under Control panel → Manage family trees → Import. Photos and documents are not inside a GEDCOM file: upload them to the tree’s media apart."
+				},
+				{
+					"q": "Can visitors see living people in webtrees?",
+					"a": "Not by default: webtrees hides the details of living people from visitors who are not signed in, and shows them to members. Each tree’s privacy settings say who sees what, down to single facts and records."
+				},
+				{
+					"q": "Can my relatives add to the tree?",
+					"a": "Yes. The administrator makes an account for each of them in Control panel → Add a user and gives it a role in each tree: Member, who sees the tree, Editor, Moderator or Manager. An Editor’s changes wait until a Moderator accepts them, unless the account has Automatically accept changes made by this user."
+				},
+				{
+					"q": "Can I use my own domain for webtrees?",
+					"a": "Yes. Add the domain to the project in Pethost, then set URL in the project’s .env to the domain’s address, with https://, and deploy: webtrees builds its links from that address at each start."
+				},
+				{
+					"q": "How do I update webtrees?",
+					"a": "Change the image’s tag in compose.yaml to a newer webtrees release and deploy. webtrees updates its database itself when it starts, and the trees, media and modules stay as they were."
+				}
+			]
+		},
+		"de": {
+			"description": "Eine Stammbaum-Website für Ahnenforschung, die Verwandte gemeinsam ansehen und bearbeiten",
+			"notes": "Melde dich unter {host} mit dem Benutzernamen und dem Admin-Passwort an, die du angegeben hast, mindestens 6 Zeichen: Dieses Konto ist der Administrator von webtrees, angelegt, bevor die Seite irgendwem geantwortet hat, und webtrees fragt dann nach deinem ersten Stammbaum. Einen Stammbaum aus einem anderen Genealogieprogramm importierst du als GEDCOM-Datei unter „Verwaltung“ → „Stammbäume verwalten“ → „Import“. Für E-Mails wie das Zurücksetzen von Passwörtern öffne „Verwaltung“ → „E-Mail-Versand“, wähle „SMTP zum Senden von Nachrichten benutzen“ und gib den Server deines Anbieters, Port 2587 oder 2525 und STARTTLS als „Gesicherte (SSL) Verbindung“ an.",
+			"sizing": "webtrees braucht mit MariaDB im Ruhezustand etwa 150 MB RAM und beim Import eines Stammbaums unter 400 MB; ein Stammbaum mit Zehntausenden Personen belegt einige Dutzend MB, Fotos und Scans so viel, wie sie groß sind.",
+			"summary": "webtrees selbst hosten: die Open-Source-Software für Ahnenforschung, eine Stammbaum-Website mit GEDCOM-Import und Datenschutz für Lebende. Mit einem Klick.",
+			"about": [
+				"webtrees ist die bekannteste Open-Source-Webanwendung für Ahnenforschung: eine Stammbaum-Website, die eine Familie, eine Namensstudie oder ein Ortsfamilienbuch gemeinsam ansieht und bearbeitet. Sie entstand 2010 als Nachfolger von PhpGedView, liest und schreibt GEDCOM, das Format, das jedes Genealogieprogramm importiert und exportiert, und zeichnet Vorfahren-, Nachkommen-, Fächer- und Sanduhrdiagramme, Zeitleisten, Karten der Orte und druckbare Berichte. Jede Person, Familie, Quelle, Notiz und jedes Medienobjekt hat eine eigene Seite mit dem Verlauf ihrer Änderungen, und eine Website hält beliebig viele Stammbäume.",
+				"Datenschutz ist eingebaut: Lebende Personen sind vor Besuchern verborgen, Mitglieder sehen, was ihre Rolle erlaubt, und Änderungen können auf einen Moderator warten. webtrees ist in Dutzende Sprachen übersetzt, und Module bringen weitere Diagramme, Themes und Berichte.",
+				"Diese Vorlage betreibt webtrees 2.2 unter der GPL v3 aus dem Image, das Nathan Vaughn für jede webtrees-Version baut, mit MariaDB, die webtrees empfiehlt. Der Administrator wird aus den Feldern vom Einrichtungsassistenten von webtrees selbst angelegt, bevor die Seite irgendwem antwortet, sodass der Assistent nie für Besucher offen ist. Sprechende URLs sind an, Medien und Module liegen in Volumes, und webtrees sieht die echte IP-Adresse jedes Besuchers."
+			],
+			"faq": [
+				{
+					"q": "Ist webtrees kostenlos?",
+					"a": "Ja. webtrees ist kostenlos und Open Source unter der GNU GPL v3, ohne kostenpflichtige Edition, und jeder darf es betreiben, ändern und weitergeben."
+				},
+				{
+					"q": "Wie ziehe ich meinen Stammbaum von Ancestry, MyHeritage oder Gramps zu webtrees um?",
+					"a": "Exportiere den Stammbaum im anderen Programm oder auf der anderen Website als GEDCOM-Datei und importiere ihn in webtrees unter „Verwaltung“ → „Stammbäume verwalten“ → „Import“. Fotos und Dokumente stecken nicht in einer GEDCOM-Datei: Lade sie separat zu den Medien des Stammbaums hoch."
+				},
+				{
+					"q": "Sehen Besucher lebende Personen in webtrees?",
+					"a": "Standardmäßig nicht: webtrees verbirgt die Angaben zu lebenden Personen vor Besuchern, die nicht angemeldet sind, und zeigt sie Mitgliedern. Die Datenschutz-Einstellungen jedes Stammbaums legen fest, wer was sieht, bis hin zu einzelnen Fakten und Datensätzen."
+				},
+				{
+					"q": "Können meine Verwandten am Stammbaum mitarbeiten?",
+					"a": "Ja. Der Administrator legt für jeden ein Konto unter „Verwaltung“ → „Einen Benutzer hinzufügen“ an und gibt ihm in jedem Stammbaum eine Rolle: „Mitglied“, das den Stammbaum sieht, „Bearbeiter“, „Moderator“ oder „Verwalter“. Die Änderungen eines Bearbeiters warten, bis ein Moderator sie annimmt, außer das Konto hat „Durch diesen Benutzer vorgenommene Änderungen automatisch genehmigen“."
+				},
+				{
+					"q": "Kann ich eine eigene Domain für webtrees nutzen?",
+					"a": "Ja. Füg die Domain in Pethost zum Projekt hinzu, setz dann URL in der .env des Projekts auf die Adresse der Domain, mit https://, und deploy neu: webtrees baut seine Links bei jedem Start aus dieser Adresse."
+				},
+				{
+					"q": "Wie aktualisiere ich webtrees?",
+					"a": "Ändere den Image-Tag in der compose.yaml auf eine neuere webtrees-Version und deploy neu. webtrees aktualisiert seine Datenbank beim Start selbst, und Stammbäume, Medien und Module bleiben, wie sie waren."
+				}
+			]
+		},
+		"es": {
+			"description": "Un sitio web de árbol genealógico, que los familiares consultan y editan juntos",
+			"notes": "Inicia sesión en {host} con el nombre de usuario y la contraseña de administrador que indicaste, de al menos 6 caracteres: esa cuenta, creada antes de que la página respondiera a nadie, es el administrador de webtrees, y webtrees te pide luego tu primer árbol genealógico. Para traer un árbol de otro programa de genealogía, importa su archivo GEDCOM en Panel de control → Administrar árboles genealógicos → Importar. Para enviar correos, como los de restablecer contraseña, abre Panel de control → Envío de correo electrónico, elige Utilizar el servidor SMTP para mandar mensajes e indica el servidor de tu proveedor, el puerto 2587 o 2525 y STARTTLS en Usar SSL.",
+			"sizing": "webtrees ocupa unos 150 MB de memoria con MariaDB en reposo y menos de 400 MB mientras importa un árbol; un árbol de decenas de miles de personas ocupa decenas de megabytes, y las fotos y los documentos escaneados, lo que pesen.",
+			"summary": "webtrees, la app de genealogía de código abierto: un sitio de árbol genealógico con importación GEDCOM y privacidad para los vivos. Autoalójalo en un clic.",
+			"about": [
+				"webtrees es la aplicación web de genealogía de código abierto más conocida: un sitio web de árbol genealógico que una familia, o un estudio de un apellido o de historia local, consulta y edita en conjunto. Nació en 2010 como sucesor de PhpGedView, lee y escribe GEDCOM, el archivo que todo programa de genealogía importa y exporta, y dibuja diagramas de ascendientes, descendientes, en abanico y de reloj de arena, líneas de tiempo, mapas de lugares e informes imprimibles. Cada persona, familia, fuente, nota y objeto multimedia tiene su página con el historial de sus cambios, y un solo sitio aloja cualquier número de árboles.",
+				"La privacidad viene incluida: las personas vivas quedan ocultas a los visitantes, los miembros ven lo que su rol permite y los cambios pueden esperar a un moderador. webtrees está traducido a decenas de idiomas, y los módulos añaden diagramas, temas e informes.",
+				"Esta plantilla ejecuta webtrees 2.2, bajo la GPL v3, con la imagen que Nathan Vaughn construye para cada versión de webtrees y MariaDB, que webtrees recomienda. El propio asistente de instalación de webtrees crea el administrador a partir de los campos antes de que la página responda a nadie, así que el asistente nunca queda abierto a un visitante. Las URL amigables están activadas, los archivos multimedia y los módulos se guardan en volúmenes, y webtrees ve la IP real de cada visitante."
+			],
+			"faq": [
+				{
+					"q": "¿webtrees es gratis?",
+					"a": "Sí. webtrees es gratis y de código abierto bajo la GNU GPL v3, sin edición de pago, y cualquiera puede ejecutarlo, modificarlo y compartirlo."
+				},
+				{
+					"q": "¿Cómo paso mi árbol de Ancestry, MyHeritage o Gramps a webtrees?",
+					"a": "Exporta el árbol desde el otro programa o sitio como archivo GEDCOM e impórtalo en webtrees en Panel de control → Administrar árboles genealógicos → Importar. Las fotos y los documentos no van dentro de un archivo GEDCOM: súbelos aparte a los archivos multimedia del árbol."
+				},
+				{
+					"q": "¿Los visitantes ven a las personas vivas en webtrees?",
+					"a": "No por defecto: webtrees oculta los datos de las personas vivas a los visitantes que no iniciaron sesión y se los muestra a los miembros. La configuración de privacidad de cada árbol dice quién ve qué, hasta cada dato y cada registro."
+				},
+				{
+					"q": "¿Mis familiares pueden ampliar el árbol?",
+					"a": "Sí. El administrador crea una cuenta para cada uno en Panel de control → Agregar un nuevo usuario y le da un rol en cada árbol: Miembro, que ve el árbol, Editor, Moderador o Supervisor. Los cambios de un Editor esperan a que un Moderador los acepte, salvo que la cuenta tenga Aprobar los cambios realizados por este usuario automáticamente."
+				},
+				{
+					"q": "¿Puedo usar mi propio dominio para webtrees?",
+					"a": "Sí. Agrega el dominio al proyecto en Pethost, luego pon en URL, en el .env del proyecto, la dirección del dominio con https:// y despliega: webtrees arma sus enlaces con esa dirección en cada inicio."
+				},
+				{
+					"q": "¿Cómo actualizo webtrees?",
+					"a": "Cambia el tag de la imagen en el compose.yaml por el de una versión más reciente de webtrees y despliega. webtrees actualiza su base de datos por sí mismo al iniciarse, y los árboles, los archivos multimedia y los módulos quedan como estaban."
+				}
+			]
+		},
+		"fr": {
+			"description": "Un site d’arbre généalogique, que la famille consulte et modifie ensemble",
+			"notes": "Connectez-vous sur {host} avec le nom d’utilisateur et le mot de passe administrateur indiqués, 6 caractères au moins : ce compte est l’administrateur de webtrees, créé avant que la page ne réponde à quiconque, et webtrees vous demande ensuite votre premier arbre généalogique. Pour reprendre un arbre d’un autre logiciel de généalogie, importez son fichier GEDCOM dans Panneau de contrôle → Gérer les arbres généalogiques → Importer. Pour envoyer des courriels, comme ceux de réinitialisation du mot de passe, ouvrez Panneau de contrôle → Envoyer un courriel, choisissez Utiliser un serveur SMTP pour envoyer les messages, puis indiquez le serveur de votre fournisseur, le port 2587 ou 2525 et STARTTLS pour SSL requis.",
+			"sizing": "webtrees prend environ 150 MB de mémoire au repos avec MariaDB, et moins de 400 MB pendant l’import d’un arbre ; un arbre de dizaines de milliers de personnes occupe quelques dizaines de MB, et les photos et documents numérisés, leur propre poids.",
+			"summary": "webtrees, la généalogie open source : un site d’arbre généalogique avec import GEDCOM et confidentialité des vivants. Auto-hébergez-le en un clic.",
+			"about": [
+				"webtrees est l’application web de généalogie open source la plus connue : un site d’arbre généalogique qu’une famille, ou une étude patronymique ou d’histoire locale, consulte et modifie à plusieurs. Né en 2010 comme successeur de PhpGedView, il lit et écrit le GEDCOM, le fichier que tout logiciel de généalogie importe et exporte, et dessine des arbres d’ascendance et de descendance, des roues, des sabliers, des chronologies, des cartes des lieux et des rapports imprimables. Chaque individu, famille, source, note et objet média a sa page avec l’historique de ses modifications, et un seul site accueille autant d’arbres qu’on veut.",
+				"La confidentialité est intégrée : les personnes vivantes sont cachées aux visiteurs, les membres voient ce que leur rôle permet, et les modifications peuvent attendre un modérateur. webtrees est traduit dans des dizaines de langues, et des modules ajoutent graphiques, thèmes et rapports.",
+				"Ce template fait tourner webtrees 2.2, sous licence GPL v3, avec l’image que Nathan Vaughn construit pour chaque version de webtrees et MariaDB, que webtrees recommande. L’administrateur est créé à partir des champs par l’assistant d’installation de webtrees lui-même, avant que la page ne réponde à quiconque : l’assistant n’est jamais ouvert à un visiteur. Les URL simplifiées sont activées, les médias et les modules sont gardés dans des volumes, et webtrees voit la vraie adresse IP de chaque visiteur."
+			],
+			"faq": [
+				{
+					"q": "webtrees est-il gratuit ?",
+					"a": "Oui. webtrees est gratuit et open source sous licence GNU GPL v3, sans édition payante, et chacun peut le faire tourner, le modifier et le partager."
+				},
+				{
+					"q": "Comment passer mon arbre d’Ancestry, MyHeritage ou Gramps à webtrees ?",
+					"a": "Exportez l’arbre depuis l’autre logiciel ou site en fichier GEDCOM, puis importez-le dans webtrees sous Panneau de contrôle → Gérer les arbres généalogiques → Importer. Les photos et documents ne sont pas dans un fichier GEDCOM : téléversez-les à part dans les médias de l’arbre."
+				},
+				{
+					"q": "Les visiteurs voient-ils les personnes vivantes dans webtrees ?",
+					"a": "Pas par défaut : webtrees cache les détails des personnes vivantes aux visiteurs non connectés et les montre aux membres. Les paramètres de confidentialité de chaque arbre disent qui voit quoi, jusqu’à chaque fait et chaque enregistrement."
+				},
+				{
+					"q": "Ma famille peut-elle compléter l’arbre ?",
+					"a": "Oui. L’administrateur crée un compte pour chacun dans Panneau de contrôle → Ajouter un utilisateur et lui donne un rôle dans chaque arbre : Membre, qui voit l’arbre, Éditeur, Modérateur ou Gestionnaire. Les modifications d’un Éditeur attendent qu’un Modérateur les accepte, sauf si le compte a Accepter automatiquement les modifications apportées par cet utilisateur."
+				},
+				{
+					"q": "Puis-je utiliser mon propre domaine pour webtrees ?",
+					"a": "Oui. Ajoutez le domaine au projet dans Pethost, puis mettez dans URL, dans le .env du projet, l’adresse du domaine avec https://, et déployez : webtrees construit ses liens à partir de cette adresse à chaque démarrage."
+				},
+				{
+					"q": "Comment mettre à jour webtrees ?",
+					"a": "Changez le tag de l’image dans compose.yaml pour une version plus récente de webtrees, puis déployez. webtrees met à jour sa base de données lui-même au démarrage, et les arbres, les médias et les modules restent tels qu’ils étaient."
+				}
+			]
+		},
+		"pl": {
+			"description": "Strona z drzewem genealogicznym, które rodzina przegląda i edytuje razem",
+			"notes": "Zaloguj się pod adresem {host} nazwą użytkownika i hasłem administratora podanymi przy tworzeniu projektu, co najmniej 6 znaków: to konto jest administratorem webtrees i powstało, zanim adres projektu komukolwiek odpowiedział, a webtrees poprosi potem o twoje pierwsze drzewo genealogiczne. Drzewo z innego programu genealogicznego zaimportujesz jako plik GEDCOM w menu Panel sterowania → Zarządzaj drzewami genealogicznymi → Importuj. Żeby wysyłać e-maile, na przykład do resetu hasła, otwórz Panel sterowania → Wysyłanie wiadomości, wybierz Użyj SMTP do wysyłania wiadomości i podaj serwer swojego dostawcy, port 2587 lub 2525 oraz STARTTLS jako Bezpieczne połączenie.",
+			"sizing": "webtrees w spoczynku zajmuje razem z MariaDB około 150 MB pamięci, a przy imporcie drzewa poniżej 400 MB; drzewo z dziesiątkami tysięcy osób zajmuje kilkadziesiąt megabajtów, a zdjęcia i skany tyle, ile ważą.",
+			"summary": "webtrees to program do genealogii open source: strona z drzewem genealogicznym, importem GEDCOM i prywatnością żyjących. Hostuj go u siebie w jeden klik.",
+			"about": [
+				"webtrees to najbardziej znana aplikacja webowa do genealogii open source: strona z drzewem genealogicznym, którą rodzina albo badacze jednego nazwiska lub historii lokalnej przeglądają i edytują wspólnie. Powstała w 2010 roku jako następczyni PhpGedView, czyta i zapisuje GEDCOM, plik, który importuje i eksportuje każdy program genealogiczny, i rysuje wykresy przodków, potomków, wachlarzowe i klepsydrowe, osie czasu, mapy miejsc oraz raporty do druku. Każda osoba, rodzina, źródło, notatka i obiekt multimedialny ma swoją stronę z historią zmian, a jedna strona mieści dowolną liczbę drzew.",
+				"Prywatność jest wbudowana: żyjące osoby są ukryte przed gośćmi, użytkownicy widzą to, na co pozwala ich rola, a zmiany mogą czekać na moderatora. webtrees jest przetłumaczony na dziesiątki języków, a moduły dodają wykresy, motywy i raporty.",
+				"Ten szablon uruchamia webtrees 2.2 na licencji GPL v3 z obrazu, który Nathan Vaughn buduje dla każdego wydania webtrees, z bazą MariaDB, którą webtrees zaleca. Administratora z pól tworzy sam kreator instalacji webtrees, zanim strona komukolwiek odpowie, więc kreator nigdy nie jest otwarty dla gościa. Przyjazne adresy URL są włączone, multimedia i moduły leżą w wolumenach, a webtrees widzi prawdziwy adres IP każdego odwiedzającego."
+			],
+			"faq": [
+				{
+					"q": "Czy webtrees jest darmowy?",
+					"a": "Tak. webtrees jest darmowy i open source na licencji GNU GPL v3, bez płatnej edycji, i każdy może go uruchamiać, zmieniać i udostępniać."
+				},
+				{
+					"q": "Jak przenieść drzewo z Ancestry, MyHeritage albo Gramps do webtrees?",
+					"a": "Wyeksportuj drzewo z innego programu lub serwisu jako plik GEDCOM, a potem zaimportuj je w webtrees w menu Panel sterowania → Zarządzaj drzewami genealogicznymi → Importuj. Zdjęć i dokumentów nie ma w pliku GEDCOM: wgraj je osobno do multimediów drzewa."
+				},
+				{
+					"q": "Czy goście widzą żyjące osoby w webtrees?",
+					"a": "Domyślnie nie: webtrees ukrywa dane żyjących osób przed niezalogowanymi gośćmi i pokazuje je użytkownikom. Ustawienia prywatności każdego drzewa mówią, kto co widzi, aż do pojedynczych faktów i rekordów."
+				},
+				{
+					"q": "Czy moja rodzina może uzupełniać drzewo?",
+					"a": "Tak. Administrator zakłada każdemu konto w menu Panel sterowania → Dodaj użytkownika i nadaje mu rolę w każdym drzewie: Użytkownik, który widzi drzewo, Edytor, Moderator albo Menedżer. Zmiany Edytora czekają, aż Moderator je zatwierdzi, chyba że konto ma Automatycznie zatwierdzaj zmiany wprowadzone przez tego użytkownika."
+				},
+				{
+					"q": "Czy mogę używać własnej domeny z webtrees?",
+					"a": "Tak. Dodaj domenę do projektu w Pethost, potem ustaw URL w pliku .env projektu na adres domeny z https:// i wdróż: webtrees buduje swoje linki z tego adresu przy każdym starcie."
+				},
+				{
+					"q": "Jak zaktualizować webtrees?",
+					"a": "Zmień tag obrazu w compose.yaml na nowszą wersję webtrees i wdróż. webtrees sam aktualizuje bazę danych przy starcie, a drzewa, multimedia i moduły zostają takie, jak były."
+				}
+			]
+		},
+		"pt": {
+			"description": "Um site de árvore genealógica, que a família navega e edita junta",
+			"notes": "Entre em {host} com o usuário e a senha de administrador que você informou, de pelo menos 6 caracteres: essa conta, criada antes de a página responder a qualquer pessoa, é a administradora do webtrees, e o webtrees pede em seguida a sua primeira árvore genealógica. Para trazer uma árvore de outro programa de genealogia, importe o arquivo GEDCOM dela em Painel de controle → Gerenciar árvores genealógicas → Importar. Para enviar e-mails, como os de redefinição de senha, abra Painel de controle → Enviando mensagem, escolha Usar SMTP para enviar mensagens e informe o servidor do seu provedor, a porta 2587 ou 2525 e STARTTLS em Conexão segura.",
+			"sizing": "O webtrees usa cerca de 150 MB de memória com o MariaDB em repouso e menos de 400 MB enquanto importa uma árvore; uma árvore de dezenas de milhares de pessoas ocupa dezenas de megabytes, e fotos e documentos digitalizados ocupam o que pesam.",
+			"summary": "webtrees, o app de genealogia de código aberto: um site de árvore genealógica com importação GEDCOM e privacidade para os vivos. Auto-hospede em um clique.",
+			"about": [
+				"O webtrees é o aplicativo web de genealogia de código aberto mais conhecido: um site de árvore genealógica que uma família, ou um estudo de um sobrenome ou de história local, navega e edita em conjunto. Ele nasceu em 2010 como sucessor do PhpGedView, lê e grava GEDCOM, o arquivo que todo programa de genealogia importa e exporta, e desenha gráficos de ascendentes, descendentes, em leque e em ampulheta, linhas do tempo, mapas de lugares e relatórios para imprimir. Cada indivíduo, família, fonte, nota e objeto de mídia tem a sua página com o histórico de alterações, e um só site guarda quantas árvores você quiser.",
+				"A privacidade já vem embutida: pessoas vivas ficam ocultas para os visitantes, os membros veem o que o papel deles permite, e as alterações podem esperar um moderador. O webtrees é traduzido para dezenas de idiomas, e módulos acrescentam gráficos, temas e relatórios.",
+				"Este template roda o webtrees 2.2, sob a GPL v3, com a imagem que Nathan Vaughn gera para cada versão do webtrees e o MariaDB, que o webtrees recomenda. O próprio assistente de instalação do webtrees cria o administrador a partir dos campos antes de a página responder a qualquer pessoa, então o assistente nunca fica aberto a um visitante. As URLs amigáveis estão ativadas, mídia e módulos ficam em volumes, e o webtrees vê o IP real de cada visitante."
+			],
+			"faq": [
+				{
+					"q": "O webtrees é gratuito?",
+					"a": "Sim. O webtrees é gratuito e de código aberto sob a GNU GPL v3, sem edição paga, e qualquer pessoa pode rodá-lo, alterá-lo e compartilhá-lo."
+				},
+				{
+					"q": "Como levo minha árvore do Ancestry, MyHeritage ou Gramps para o webtrees?",
+					"a": "Exporte a árvore do outro programa ou site como arquivo GEDCOM e importe no webtrees em Painel de controle → Gerenciar árvores genealógicas → Importar. Fotos e documentos não vão dentro de um arquivo GEDCOM: envie-os à parte para a mídia da árvore."
+				},
+				{
+					"q": "Visitantes veem pessoas vivas no webtrees?",
+					"a": "Não por padrão: o webtrees oculta os dados de pessoas vivas de visitantes que não entraram e os mostra aos membros. As configurações de privacidade de cada árvore dizem quem vê o quê, até cada fato e cada registro."
+				},
+				{
+					"q": "Meus parentes podem completar a árvore?",
+					"a": "Sim. O administrador cria uma conta para cada um em Painel de controle → Adicionar um novo usuário e dá a ela um papel em cada árvore: Membro, que vê a árvore, Editor, Moderador ou Gestor. As alterações de um Editor esperam até um Moderador aceitá-las, a menos que a conta tenha Aprovar automaticamente alterações feitas por este usuário."
+				},
+				{
+					"q": "Posso usar meu próprio domínio no webtrees?",
+					"a": "Sim. Adicione o domínio ao projeto no Pethost, depois coloque em URL, no .env do projeto, o endereço do domínio com https:// e faça o deploy: o webtrees monta os links dele a partir desse endereço a cada início."
+				},
+				{
+					"q": "Como atualizo o webtrees?",
+					"a": "Troque a tag da imagem no compose.yaml por uma versão mais nova do webtrees e faça o deploy. O webtrees atualiza o banco de dados sozinho ao iniciar, e as árvores, a mídia e os módulos continuam como estavam."
+				}
+			]
+		},
+		"ru": {
+			"description": "Сайт семейного дерева для генеалогии, который родственники смотрят и редактируют вместе",
+			"notes": "Войдите по адресу {host} с именем пользователя и паролем администратора, которые вы указали, не короче 6 символов: этот аккаунт — администратор webtrees, созданный еще до того, как страница кому-либо ответила, а затем webtrees попросит создать ваше первое дерево. Дерево из другой генеалогической программы импортируйте файлом GEDCOM в разделе «Панель управления» → «Управление семейными деревьями» → «Загрузить». Чтобы отправлять письма, например для сброса пароля, откройте «Панель управления» → «Отправка электронного письма», выберите «Использовать SMTP для отправки сообщений» и укажите сервер вашего провайдера, порт 2587 или 2525 и STARTTLS в поле «Безопасное соединение».",
+			"sizing": "webtrees в простое занимает около 150 MB памяти вместе с MariaDB и до 400 MB во время импорта дерева; дерево на десятки тысяч человек занимает десятки мегабайт, а фото и сканы — столько, сколько весят.",
+			"summary": "webtrees — генеалогия с открытым кодом: сайт семейного дерева с импортом GEDCOM и скрытием живых людей. Self-hosted webtrees в один клик.",
+			"about": [
+				"webtrees — самое известное веб-приложение для генеалогии с открытым кодом: сайт семейного дерева, который семья, исследование одной фамилии или краеведческий проект смотрят и редактируют вместе. Он появился в 2010 году как преемник PhpGedView, читает и пишет GEDCOM — файл, который импортирует и экспортирует любая генеалогическая программа, и рисует диаграммы предков и потомков, веерные диаграммы и «песочные часы», хронологии, карты мест и отчеты для печати. У каждого человека, семьи, источника, заметки и медиаобъекта есть своя страница с историей изменений, а на одном сайте может быть сколько угодно деревьев.",
+				"Конфиденциальность встроена: живые люди скрыты от посетителей, участники видят то, что позволяет их роль, а правки могут ждать модератора. webtrees переведен на десятки языков, а модули добавляют диаграммы, темы и отчеты.",
+				"Этот шаблон запускает webtrees 2.2 под лицензией GPL v3 из образа, который Nathan Vaughn собирает для каждого релиза webtrees, с MariaDB, которую рекомендует webtrees. Администратора из полей создает собственный мастер установки webtrees еще до того, как страница кому-либо ответит, так что мастер никогда не открыт посетителю. Короткие URL включены, медиафайлы и модули хранятся в томах, а webtrees видит настоящий IP каждого посетителя."
+			],
+			"faq": [
+				{
+					"q": "webtrees бесплатный?",
+					"a": "Да. webtrees бесплатен и распространяется с открытым кодом под лицензией GNU GPL v3, платной редакции нет, и любой может запускать, изменять и распространять его."
+				},
+				{
+					"q": "Как перенести дерево из Ancestry, MyHeritage или Gramps в webtrees?",
+					"a": "Экспортируйте дерево из другой программы или сайта в файл GEDCOM, а затем импортируйте его в webtrees в разделе «Панель управления» → «Управление семейными деревьями» → «Загрузить». Фото и документы не входят в файл GEDCOM: загрузите их в медиафайлы дерева отдельно."
+				},
+				{
+					"q": "Видят ли посетители живых людей в webtrees?",
+					"a": "По умолчанию нет: webtrees скрывает данные живых людей от посетителей, которые не вошли, и показывает их участникам. Настройки конфиденциальности каждого дерева определяют, кто что видит, вплоть до отдельных фактов и записей."
+				},
+				{
+					"q": "Могут ли родственники дополнять дерево?",
+					"a": "Да. Администратор создает каждому аккаунт в разделе «Панель управления» → «Добавить нового пользователя» и дает ему роль в каждом дереве: «Участник», который видит дерево, «Редактор», «Модератор» или «Менеджер». Правки редактора ждут, пока модератор их примет, если у аккаунта не включено «Автоматически принимать изменения, сделанные этим пользователем»."
+				},
+				{
+					"q": "Можно ли использовать для webtrees свой домен?",
+					"a": "Да. Добавьте домен к проекту в Pethost, затем укажите в URL в .env проекта адрес домена с https:// и задеплойте: webtrees строит свои ссылки из этого адреса при каждом запуске."
+				},
+				{
+					"q": "Как обновить webtrees?",
+					"a": "Смените тег образа в compose.yaml на более новую версию webtrees и задеплойте. webtrees сам обновляет базу данных при запуске, а деревья, медиафайлы и модули остаются как были."
+				}
+			]
+		},
+		"uk": {
+			"description": "Сайт родинного дерева для генеалогії, який родичі переглядають і редагують разом",
+			"notes": "Увійдіть за адресою {host} з іменем користувача й паролем адміністратора, які ви вказали, щонайменше 6 символів: це акаунт адміністратора webtrees, створений ще до того, як сторінка комусь відповіла, а далі webtrees попросить створити ваше перше дерево. Дерево з іншої генеалогічної програми імпортуйте файлом GEDCOM у розділі «Панель керування → Управління генеалогічними деревами → Імпортувати». Щоб надсилати листи, наприклад для скидання пароля, відкрийте «Панель керування → Надсилання електронних листів», виберіть «Використовувати SMTP для відправлення повідомлень» і вкажіть сервер вашого провайдера, порт 2587 або 2525 та STARTTLS у полі «Безпечне з'єднання».",
+			"sizing": "webtrees у спокої займає близько 150 MB пам’яті разом із MariaDB і до 400 MB під час імпорту дерева; дерево на десятки тисяч людей займає десятки мегабайтів, а фото й скани — стільки, скільки важать.",
+			"summary": "webtrees — генеалогія з відкритим кодом: сайт родинного дерева з імпортом GEDCOM і приватністю живих людей. Self-hosted webtrees в один клік.",
+			"about": [
+				"webtrees — найвідоміший вебзастосунок для генеалогії з відкритим кодом: сайт родинного дерева, який родина, дослідження одного прізвища чи краєзнавчий проєкт переглядають і редагують разом. Він з’явився 2010 року як наступник PhpGedView, читає й пише GEDCOM — файл, який імпортує та експортує будь-яка генеалогічна програма, і малює діаграми предків і нащадків, віялові діаграми та «пісочні годинники», хронології, мапи місць і звіти для друку. Кожна особа, родина, джерело, нотатка й медіаоб’єкт має свою сторінку з історією змін, а один сайт вміщує скільки завгодно дерев.",
+				"Приватність вбудована: живі люди приховані від відвідувачів, учасники бачать те, що дозволяє їхня роль, а зміни можуть чекати модератора. webtrees перекладено десятками мов, а модулі додають діаграми, теми й звіти.",
+				"Цей шаблон запускає webtrees 2.2 за ліцензією GPL v3 з образу, який Nathan Vaughn збирає для кожного релізу webtrees, з MariaDB, яку радить webtrees. Адміністратора з полів створює власний майстер встановлення webtrees ще до того, як сторінка комусь відповість, тож майстер ніколи не відкритий відвідувачу. Короткі URL увімкнено, медіафайли й модулі зберігаються в томах, а webtrees бачить справжню IP-адресу кожного відвідувача."
+			],
+			"faq": [
+				{
+					"q": "Чи webtrees безкоштовний?",
+					"a": "Так. webtrees безкоштовний і має відкритий код за ліцензією GNU GPL v3, платної редакції немає, і будь-хто може запускати, змінювати й поширювати його."
+				},
+				{
+					"q": "Як перенести дерево з Ancestry, MyHeritage чи Gramps у webtrees?",
+					"a": "Експортуйте дерево з іншої програми чи сайту у файл GEDCOM, а потім імпортуйте його в webtrees у розділі «Панель керування → Управління генеалогічними деревами → Імпортувати». Фото й документи не входять у файл GEDCOM: завантажте їх до медіафайлів дерева окремо."
+				},
+				{
+					"q": "Чи бачать відвідувачі живих людей у webtrees?",
+					"a": "Типово ні: webtrees приховує дані живих людей від відвідувачів, які не увійшли, і показує їх учасникам. Налаштування конфіденційності кожного дерева визначають, хто що бачить, аж до окремих фактів і записів."
+				},
+				{
+					"q": "Чи можуть родичі доповнювати дерево?",
+					"a": "Так. Адміністратор створює кожному акаунт у розділі «Панель керування → Додати нового користувача» й дає йому роль у кожному дереві: «Учасник», який бачить дерево, «Редактор», «Модератор» або «Менеджер». Зміни редактора чекають, доки модератор їх прийме, якщо в акаунта не ввімкнено «Автоматично приймати зміни, зроблені цим користувачем»."
+				},
+				{
+					"q": "Чи можна використовувати свій домен для webtrees?",
+					"a": "Так. Додайте домен до проєкту в Pethost, потім укажіть у URL у .env проєкту адресу домену з https:// і задеплойте: webtrees будує свої посилання з цієї адреси під час кожного запуску."
+				},
+				{
+					"q": "Як оновити webtrees?",
+					"a": "Змініть тег образу в compose.yaml на новішу версію webtrees і задеплойте. webtrees сам оновлює базу даних під час запуску, а дерева, медіафайли й модулі лишаються такими, як були."
+				}
+			]
+		}
+	}
+}
