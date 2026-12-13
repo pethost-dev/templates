@@ -1,0 +1,260 @@
+{
+	"name": "Monica",
+	"emoji": "📒",
+	"category": "productivity",
+	"alternatives": [
+		"Dex"
+	],
+	"plan": "starter",
+	"route": {
+		"service": "app",
+		"port": 80
+	},
+	"variables": [
+		{
+			"name": "APP_URL",
+			"from": "url"
+		},
+		{
+			"name": "APP_KEY",
+			"secret": 16
+		},
+		{
+			"name": "ADMIN_EMAIL",
+			"ask": "email"
+		},
+		{
+			"name": "ADMIN_PASSWORD",
+			"ask": "adminPassword"
+		}
+	],
+	"parts": {
+		"postgres": {
+			"memory_mib": 512
+		},
+		"email": {
+			"variables": [
+				{
+					"name": "SMTP_HOST",
+					"value": "host"
+				},
+				{
+					"name": "SMTP_PORT",
+					"value": "port"
+				},
+				{
+					"name": "SMTP_USER",
+					"value": "user"
+				},
+				{
+					"name": "SMTP_PASSWORD",
+					"value": "password"
+				},
+				{
+					"name": "SMTP_FROM",
+					"value": "from"
+				},
+				{
+					"name": "SMTP_MAILER",
+					"value": "enabled",
+					"on": "smtp",
+					"off": "array"
+				}
+			]
+		}
+	},
+	"texts": {
+		"en": {
+			"description": "A personal CRM for remembering birthdays, keeping notes about friends and planning when to get in touch",
+			"notes": "This is a preview of Monica. Sign in with the email and admin password you entered. Public sign-up is closed. Choose “Let me in”, then open Personal and choose “Add somebody”. Contacts are in the Postgres database linked to the project. Save a copy of APP_KEY somewhere safe outside the project. To change how Monica sends email, edit the SMTP_ lines in the project’s .env and deploy again.",
+			"sizing": "Monica used about 360 MB of memory after adding a contact and 200 MB after a restart, alongside a 512 MB Postgres database. Photos take up space on disk as you add them.",
+			"summary": "Run Monica, an open-source personal CRM, in one click with Postgres. Keep notes on friends and family and set birthday reminders. Preview version.",
+			"about": [
+				"Monica is an open-source personal CRM. You can record how you met a friend, link their profile to their partner’s and set a yearly reminder for their birthday. Each reminder follows the time zone you chose for it, even when you travel.",
+				"This template runs a fixed preview build of Monica’s official Apache image with a queue worker and a scheduler. On the first start it creates your administrator account before opening the site. Postgres holds your contacts and a persistent volume holds uploaded files."
+			],
+			"faq": [
+				{
+					"q": "Can other people sign up on my Monica site?",
+					"a": "No. Public registration is closed. The email and password you enter when you create the project are for the first administrator."
+				},
+				{
+					"q": "Does Monica work without an email provider?",
+					"a": "Yes. You can add contacts and see reminders in Monica. For email reminders and password resets, choose Resend, SendGrid or Amazon SES when you create the project."
+				},
+				{
+					"q": "Why should I save APP_KEY?",
+					"a": "Monica uses this key to encrypt settings you save in the admin space. A database backup alone cannot restore those settings without the original key."
+				}
+			]
+		},
+		"de": {
+			"description": "Ein persönliches CRM für Geburtstage, Notizen zu Freunden und Erinnerungen, dich wieder zu melden",
+			"notes": "Das ist eine Vorabversion von Monica. Melde dich mit der angegebenen E-Mail-Adresse und dem Admin-Passwort an. Die öffentliche Registrierung ist geschlossen. Wähle „Let me in“, öffne Personal und klicke auf „Add somebody“. Deine Kontakte liegen in der Postgres-Datenbank, die mit dem Projekt verbunden ist. Bewahre eine Kopie von APP_KEY sicher außerhalb des Projekts auf. Für Änderungen am E-Mail-Versand bearbeite die SMTP_-Zeilen in der .env des Projekts und deploye es erneut.",
+			"sizing": "Monica brauchte nach dem Anlegen eines Kontakts rund 360 MB Arbeitsspeicher und nach einem Neustart 200 MB, zusätzlich zur Postgres-Datenbank mit 512 MB. Mit jedem Foto steigt der Platzbedarf auf der Festplatte.",
+			"summary": "Starte Monica, ein persönliches Open-Source-CRM, mit Postgres in einem Klick. Mach dir Notizen zu Freunden und vergiss keinen Geburtstag. Vorabversion.",
+			"about": [
+				"Monica ist ein persönliches Open-Source-CRM. Du kannst festhalten, wo du eine Freundin kennengelernt hast, ihr Profil mit dem ihres Partners verknüpfen und dich jedes Jahr an ihren Geburtstag erinnern lassen. Auch auf Reisen gilt für jede Erinnerung die Zeitzone, die du dafür gewählt hast.",
+				"Diese Vorlage startet eine feste Vorabversion des offiziellen Apache-Images von Monica mit einem Worker für die Warteschlange und einem Scheduler. Beim ersten Start legt sie dein Admin-Konto an, bevor die Seite erreichbar ist. Deine Kontakte liegen in Postgres, hochgeladene Dateien in einem dauerhaften Volume."
+			],
+			"faq": [
+				{
+					"q": "Können sich andere auf meiner Monica-Seite registrieren?",
+					"a": "Nein. Die öffentliche Registrierung ist geschlossen. Die E-Mail-Adresse und das Passwort, die du beim Anlegen des Projekts angibst, gehören zum ersten Admin-Konto."
+				},
+				{
+					"q": "Funktioniert Monica ohne E-Mail-Anbieter?",
+					"a": "Ja. Du kannst Kontakte anlegen und Erinnerungen in Monica sehen. Für Erinnerungen per E-Mail und zum Zurücksetzen des Passworts wählst du beim Anlegen des Projekts Resend, SendGrid oder Amazon SES."
+				},
+				{
+					"q": "Warum sollte ich APP_KEY sichern?",
+					"a": "Mit diesem Schlüssel verschlüsselt Monica die Einstellungen, die du im Admin-Bereich speicherst. Ohne den ursprünglichen Schlüssel kannst du sie auch mit einem Datenbank-Backup nicht wiederherstellen."
+				}
+			]
+		},
+		"es": {
+			"description": "Un CRM personal para recordar cumpleaños, tomar notas sobre tus amigos y decidir cuándo volver a escribirles",
+			"notes": "Esta es una versión preliminar de Monica. Entra con el correo y la contraseña de administrador que indicaste. El registro público está cerrado. Pulsa «Let me in», abre Personal y elige «Add somebody». Tus contactos se guardan en la base de datos Postgres conectada al proyecto. Guarda una copia de APP_KEY en un lugar seguro fuera del proyecto. Para cambiar el envío de correo, edita las líneas SMTP_ del .env del proyecto y vuelve a desplegarlo.",
+			"sizing": "Monica usó unos 360 MB de memoria tras añadir un contacto y 200 MB después de reiniciar, además de la base de datos Postgres de 512 MB. Cada foto que subas ocupará espacio en disco.",
+			"summary": "Despliega Monica, un CRM personal de código abierto, con Postgres en un clic. Toma notas sobre amigos y recuerda cumpleaños. Versión preliminar.",
+			"about": [
+				"Monica es un CRM personal de código abierto. Puedes anotar cómo conociste a una amiga, vincular su perfil al de su pareja y crear un recordatorio anual para su cumpleaños. Cada recordatorio conserva la zona horaria que elegiste, incluso cuando viajas.",
+				"Esta plantilla usa una versión preliminar fija de la imagen oficial de Monica con Apache. Incluye un proceso que atiende la cola y un programador de tareas. La primera vez que se inicia, crea tu cuenta de administrador antes de que la web sea accesible. Los contactos se guardan en Postgres y los archivos que subes, en un volumen persistente."
+			],
+			"faq": [
+				{
+					"q": "¿Puede registrarse otra persona en mi sitio de Monica?",
+					"a": "No. El registro público está cerrado. El correo y la contraseña que indicas al crear el proyecto son los de la primera cuenta de administrador."
+				},
+				{
+					"q": "¿Funciona Monica sin un proveedor de correo?",
+					"a": "Sí. Puedes añadir contactos y ver los recordatorios en Monica. Para recibir recordatorios por correo y restablecer tu contraseña, elige Resend, SendGrid o Amazon SES al crear el proyecto."
+				},
+				{
+					"q": "¿Por qué debo guardar APP_KEY?",
+					"a": "Monica cifra con esta clave los ajustes que guardas en el área de administración. Sin la clave original no podrás recuperarlos aunque tengas una copia de seguridad de la base de datos."
+				}
+			]
+		},
+		"fr": {
+			"description": "Un CRM personnel pour retenir les anniversaires, prendre des notes sur vos proches et penser à les recontacter",
+			"notes": "Il s’agit d’une préversion de Monica. Connectez-vous avec l’adresse e-mail et le mot de passe administrateur indiqués. Les inscriptions publiques sont fermées. Cliquez sur « Let me in », ouvrez Personal et choisissez « Add somebody ». Vos contacts sont dans la base de données Postgres connectée au projet. Conservez une copie d’APP_KEY en lieu sûr en dehors du projet. Pour modifier l’envoi des e-mails, changez les lignes SMTP_ du fichier .env du projet, puis redéployez-le.",
+			"sizing": "Monica utilisait environ 360 Mo de mémoire après l’ajout d’un contact et 200 Mo après un redémarrage, en plus de la base de données Postgres de 512 Mo. Chaque photo ajoutée prend de la place sur le disque.",
+			"summary": "Déployez Monica, un CRM personnel open source, avec Postgres en un clic. Prenez des notes sur vos proches et retenez leurs anniversaires. Préversion.",
+			"about": [
+				"Monica est un CRM personnel open source. Vous pouvez noter comment vous avez rencontré une amie, relier sa fiche à celle de son partenaire et créer un rappel annuel pour son anniversaire. Chaque rappel garde le fuseau horaire choisi, même quand vous voyagez.",
+				"Ce modèle utilise une préversion précise de l’image officielle de Monica avec Apache. Un processus traite la file d’attente et un autre planifie les tâches. Au premier démarrage, le modèle crée votre compte administrateur avant que le site soit accessible. Les contacts sont dans Postgres et les fichiers envoyés dans un volume persistant."
+			],
+			"faq": [
+				{
+					"q": "D’autres personnes peuvent-elles s’inscrire sur mon site Monica ?",
+					"a": "Non. Les inscriptions publiques sont fermées. L’adresse e-mail et le mot de passe indiqués à la création du projet sont ceux du premier compte administrateur."
+				},
+				{
+					"q": "Monica fonctionne-t-il sans fournisseur d’e-mail ?",
+					"a": "Oui. Vous pouvez ajouter des contacts et voir vos rappels dans Monica. Pour recevoir les rappels par e-mail et réinitialiser votre mot de passe, choisissez Resend, SendGrid ou Amazon SES à la création du projet."
+				},
+				{
+					"q": "Pourquoi conserver une copie d’APP_KEY ?",
+					"a": "Monica utilise cette clé pour chiffrer les réglages enregistrés dans l’espace d’administration. Sans la clé d’origine, même une sauvegarde de la base de données ne permet pas de les récupérer."
+				}
+			]
+		},
+		"pl": {
+			"description": "Osobisty CRM do zapisywania urodzin, notatek o znajomych i przypomnień o tym, kiedy się odezwać",
+			"notes": "To wersja testowa aplikacji Monica. Zaloguj się podanym adresem e-mail i hasłem administratora. Rejestracja publiczna jest zamknięta. Kliknij „Let me in”, otwórz Personal i wybierz „Add somebody”. Kontakty są w bazie danych Postgres podłączonej do projektu. Zachowaj kopię APP_KEY w bezpiecznym miejscu poza projektem. Aby zmienić sposób wysyłania e-maili, edytuj wiersze SMTP_ w pliku .env projektu i wdróż go ponownie.",
+			"sizing": "Po dodaniu kontaktu aplikacja Monica zajmowała około 360 MB pamięci, a po ponownym uruchomieniu 200 MB. Do tego dochodzi baza Postgres o wielkości 512 MB. Każde dodane zdjęcie zajmuje miejsce na dysku.",
+			"summary": "Uruchom aplikację Monica z bazą Postgres jednym kliknięciem. Ten osobisty CRM open source przypomni ci o urodzinach bliskich. Wersja testowa.",
+			"about": [
+				"Monica to osobisty CRM open source. Możesz zanotować okoliczności poznania znajomej, połączyć jej profil z profilem partnera i ustawić coroczne przypomnienie o jej urodzinach. Każde przypomnienie działa według wybranej dla niego strefy czasowej, nawet gdy podróżujesz.",
+				"Szablon uruchamia konkretną wersję testową z oficjalnego obrazu aplikacji Monica z serwerem Apache. Razem z nią działają proces obsługujący kolejkę i harmonogram zadań. Przy pierwszym uruchomieniu szablon tworzy konto administratora, zanim strona stanie się dostępna. Kontakty trafiają do bazy Postgres, a przesłane pliki na trwały wolumen."
+			],
+			"faq": [
+				{
+					"q": "Czy ktoś inny może się zarejestrować w mojej instalacji aplikacji Monica?",
+					"a": "Nie. Rejestracja publiczna jest zamknięta. Adres e-mail i hasło podane przy tworzeniu projektu służą do logowania na pierwsze konto administratora."
+				},
+				{
+					"q": "Czy aplikacja Monica działa bez dostawcy poczty?",
+					"a": "Tak. Możesz dodawać kontakty i przeglądać przypomnienia w aplikacji. Jeśli chcesz dostawać przypomnienia e-mailem i móc zresetować hasło, przy tworzeniu projektu wybierz Resend, SendGrid lub Amazon SES."
+				},
+				{
+					"q": "Po co mi kopia APP_KEY?",
+					"a": "Tym kluczem Monica szyfruje ustawienia zapisane w panelu administratora. Bez oryginalnego klucza nie odzyskasz ich nawet z kopii zapasowej bazy danych."
+				}
+			]
+		},
+		"pt": {
+			"description": "Um CRM pessoal para lembrar aniversários, fazer anotações sobre os amigos e planejar quando entrar em contato",
+			"notes": "Esta é uma versão prévia do Monica. Entre com o e-mail e a senha de administrador que você informou. O cadastro público está fechado. Clique em “Let me in”, abra Personal e escolha “Add somebody”. Os contatos ficam no banco de dados Postgres conectado ao projeto. Guarde uma cópia de APP_KEY em um lugar seguro fora do projeto. Para mudar o envio de e-mails, edite as linhas SMTP_ do .env do projeto e faça o deploy de novo.",
+			"sizing": "O Monica usou cerca de 360 MB de memória depois que adicionamos um contato e 200 MB após a reinicialização, além do banco Postgres de 512 MB. Cada foto adicionada ocupa espaço em disco.",
+			"summary": "Faça o deploy do Monica, um CRM pessoal de código aberto, com Postgres em um clique. Anote detalhes sobre amigos e lembre aniversários. Versão prévia.",
+			"about": [
+				"O Monica é um CRM pessoal de código aberto. Você pode anotar como conheceu uma amiga, vincular o perfil dela ao do parceiro e criar um lembrete anual para o aniversário dela. Cada lembrete segue o fuso horário que você escolheu para ele, mesmo durante uma viagem.",
+				"Este modelo usa uma versão prévia fixa da imagem oficial do Monica com Apache. Ele também inicia um processo que cuida da fila e um agendador de tarefas. Na primeira inicialização, o modelo cria sua conta de administrador antes de liberar o acesso ao site. Os contatos ficam no Postgres e os arquivos enviados ficam em um volume persistente."
+			],
+			"faq": [
+				{
+					"q": "Outras pessoas podem se cadastrar no meu site do Monica?",
+					"a": "Não. O cadastro público está fechado. O e-mail e a senha que você informa ao criar o projeto são da primeira conta de administrador."
+				},
+				{
+					"q": "O Monica funciona sem um provedor de e-mail?",
+					"a": "Sim. Você pode adicionar contatos e ver os lembretes no Monica. Para receber lembretes por e-mail e redefinir a senha, escolha Resend, SendGrid ou Amazon SES ao criar o projeto."
+				},
+				{
+					"q": "Por que guardar uma cópia de APP_KEY?",
+					"a": "O Monica usa essa chave para criptografar as configurações salvas na área de administração. Sem a chave original, nem um backup do banco de dados permite recuperar essas configurações."
+				}
+			]
+		},
+		"ru": {
+			"description": "Личная CRM для заметок о друзьях и напоминаний о днях рождения и о том, кому пора написать",
+			"notes": "Это предварительная версия Monica. Войдите с почтой и паролем администратора, которые вы указали. Открытая регистрация отключена. Нажмите «Let me in», откройте Personal и выберите «Add somebody». Контакты хранятся в базе данных Postgres, подключённой к проекту. Сохраните копию APP_KEY в надёжном месте вне проекта. Чтобы изменить настройки отправки почты, отредактируйте строки SMTP_ в .env проекта и задеплойте его заново.",
+			"sizing": "После добавления контакта Monica занимала около 360 МБ памяти, а после перезапуска — 200 МБ. Отдельно для базы Postgres нужно 512 МБ. Каждая добавленная фотография занимает место на диске.",
+			"summary": "Запустите Monica с Postgres в один клик. Это личная CRM с открытым кодом для заметок о друзьях и напоминаний о днях рождения. Предварительная версия.",
+			"about": [
+				"Monica — личная CRM с открытым кодом. Можно записать, как вы познакомились с подругой, связать её профиль с профилем партнёра и настроить ежегодное напоминание о её дне рождения. У каждого напоминания свой часовой пояс. Он сохраняется, даже когда вы в поездке.",
+				"Шаблон запускает конкретную предварительную версию Monica из официального образа с Apache. Вместе с ней работают обработчик очереди и планировщик задач. При первом запуске шаблон создаёт аккаунт администратора до того, как сайт станет доступен. Контакты хранятся в Postgres, загруженные файлы — в постоянном томе."
+			],
+			"faq": [
+				{
+					"q": "Смогут ли другие люди зарегистрироваться на моём сайте Monica?",
+					"a": "Нет. Открытая регистрация отключена. Почта и пароль, которые вы указываете при создании проекта, нужны для входа в первый аккаунт администратора."
+				},
+				{
+					"q": "Работает ли Monica без почтового сервиса?",
+					"a": "Да. Вы можете добавлять контакты и просматривать напоминания в Monica. Чтобы получать напоминания по почте и иметь возможность сбросить пароль, при создании проекта выберите Resend, SendGrid или Amazon SES."
+				},
+				{
+					"q": "Зачем сохранять копию APP_KEY?",
+					"a": "Этим ключом Monica шифрует настройки, которые вы сохраняете в разделе администратора. Без исходного ключа их не восстановить даже из бэкапа базы данных."
+				}
+			]
+		},
+		"uk": {
+			"description": "Особиста CRM для нотаток про друзів і нагадувань про дні народження та про те, кому час написати",
+			"notes": "Це попередня версія Monica. Увійдіть із поштою й паролем адміністратора, які ви вказали. Відкриту реєстрацію вимкнено. Натисніть «Let me in», відкрийте Personal і виберіть «Add somebody». Контакти зберігаються в базі даних Postgres, підключеній до проєкту. Збережіть копію APP_KEY у надійному місці поза проєктом. Щоб змінити налаштування надсилання пошти, відредагуйте рядки SMTP_ у .env проєкту й задеплойте його ще раз.",
+			"sizing": "Після додавання контакту Monica займала близько 360 МБ пам’яті, а після перезапуску — 200 МБ. Окремо для бази Postgres потрібно 512 МБ. Кожне додане фото займає місце на диску.",
+			"summary": "Запустіть Monica з Postgres в один клік. Це особиста CRM з відкритим кодом для нотаток про друзів і нагадувань про дні народження. Попередня версія.",
+			"about": [
+				"Monica — особиста CRM з відкритим кодом. Можна записати, як ви познайомилися з подругою, пов’язати її профіль із профілем партнера й налаштувати щорічне нагадування про її день народження. Кожне нагадування зберігає вибраний для нього часовий пояс, навіть коли ви подорожуєте.",
+				"Шаблон запускає конкретну попередню версію Monica з офіційного образу з Apache. Разом із нею працюють обробник черги й планувальник завдань. Під час першого запуску шаблон створює акаунт адміністратора ще до того, як сайт стане доступним. Контакти зберігаються в Postgres, а завантажені файли — у постійному томі."
+			],
+			"faq": [
+				{
+					"q": "Чи можуть інші люди зареєструватися на моєму сайті Monica?",
+					"a": "Ні. Відкриту реєстрацію вимкнено. Пошта й пароль, які ви вказуєте під час створення проєкту, потрібні для входу в перший акаунт адміністратора."
+				},
+				{
+					"q": "Чи працює Monica без поштового сервісу?",
+					"a": "Так. Ви можете додавати контакти й переглядати нагадування в Monica. Щоб отримувати нагадування поштою та мати змогу скинути пароль, під час створення проєкту виберіть Resend, SendGrid або Amazon SES."
+				},
+				{
+					"q": "Навіщо зберігати копію APP_KEY?",
+					"a": "Цим ключем Monica шифрує налаштування, які ви зберігаєте в розділі адміністратора. Без початкового ключа їх не відновити навіть із резервної копії бази даних."
+				}
+			]
+		}
+	}
+}

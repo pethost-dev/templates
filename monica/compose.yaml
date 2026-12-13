@@ -1,0 +1,81 @@
+x-monica: &monica
+  image: ghcr.io/monicahq/monica:main-apache@sha256:102711b14c15cdc9141a49653ea1c6349b2d43ebcb1fd7ca38ad7f9972121bc7
+  init: true
+  restart: unless-stopped
+  environment: &env
+    APP_URL: ${APP_URL}
+    APP_KEY: ${APP_KEY}
+    APP_TRUSTED_PROXIES: "*"
+    MONICA_SELF_HOSTED: "true"
+    MONICA_REGISTRATION_ENABLED: "false"
+    MONICA_PREVIEW_LIST_ENABLED: "false"
+    DB_CONNECTION: pgsql
+    DB_HOST: ${DATABASE_HOST:?reload New project to link a Postgres database, or send link_databases with env_prefix DATABASE}
+    DB_PORT: ${DATABASE_PORT:?reload New project to link a Postgres database, or send link_databases with env_prefix DATABASE}
+    DB_DATABASE: ${DATABASE_NAME:?reload New project to link a Postgres database, or send link_databases with env_prefix DATABASE}
+    DB_USERNAME: ${DATABASE_USER:?reload New project to link a Postgres database, or send link_databases with env_prefix DATABASE}
+    DB_PASSWORD: ${DATABASE_PASSWORD:?reload New project to link a Postgres database, or send link_databases with env_prefix DATABASE}
+    QUEUE_CONNECTION: database
+    # The array transport keeps mail in memory instead of sending it or logging reset links.
+    MAIL_MAILER: ${SMTP_MAILER:-array}
+    MAIL_SCHEME: smtp
+    MAIL_HOST: ${SMTP_HOST:-localhost}
+    MAIL_PORT: ${SMTP_PORT:-587}
+    MAIL_USERNAME: ${SMTP_USER}
+    MAIL_PASSWORD: ${SMTP_PASSWORD}
+    MAIL_FROM_ADDRESS: ${SMTP_FROM:-monica@example.org}
+    MAIL_FROM_NAME: Monica
+  volumes:
+    - storage:/var/www/html/storage
+
+services:
+  app:
+    <<: *monica
+    environment:
+      <<: *env
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    # Run the image’s migrations and setup with Apache in version mode. Only start
+    # listening once the first account exists and has access to the admin space.
+    command:
+      - bash
+      - -ec
+      - |
+        entrypoint.sh apache2 -v
+        php -r '
+          require "vendor/autoload.php";
+          $$app = require "bootstrap/app.php";
+          $$app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+          Illuminate\Support\Facades\DB::transaction(function () {
+            if (App\Models\User::query()->exists()) return;
+            $$user = (new App\Actions\CreateAccount(
+              "Monica", "Admin", getenv("ADMIN_EMAIL"), getenv("ADMIN_PASSWORD"), "UTC", "en"
+            ))->execute();
+            $$user->markEmailAsVerified();
+            (new App\Actions\GrantAdministratorAccess(user: $$user))->execute();
+          });'
+        unset ADMIN_EMAIL ADMIN_PASSWORD
+        exec apache2-foreground
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit((int) ! @file_get_contents('http://127.0.0.1/up'));"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 120s
+
+  queue:
+    <<: *monica
+    command: ["queue.sh"]
+    depends_on:
+      app:
+        condition: service_healthy
+
+  cron:
+    <<: *monica
+    command: ["cron.sh"]
+    depends_on:
+      app:
+        condition: service_healthy
+
+volumes:
+  storage:
